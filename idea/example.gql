@@ -1,0 +1,103 @@
+#graphqlObjectType >> 3 properties >> name , discruption , fileds 
+query {
+  # root query
+  #graphqlObjectType
+  user {
+    #user query
+    id
+    name
+    email
+    phonenumber
+    password
+    age
+    isEmailVerifed
+  }
+  #graphqlObjectType
+  product {
+    #product query 
+    id #graphqlId
+    name #graphqlString
+    price #graphqlInt
+    discount #graphqlInt
+    image #graphqlString
+    coverimages #graphqlList
+    category {
+      # category query 
+      id
+      name
+      logo
+      products(count: 5, cId: "12345553") {
+        # args
+        id
+        name
+        price
+      }
+    }
+    brand {
+      # brand Query 
+      id
+      name
+      logo
+    }
+    reviwes {
+      # reviews query
+      id
+      text
+      rate
+      user {
+        id
+        name
+        profilePic
+      }
+    }
+  }
+}
+
+mutation {
+  addProduct(
+    name: "iphone17"
+    price: 1234
+    cId: "122445"
+    bId: "2343"
+    sellerId: "3435"
+    discount: 50
+  ) {
+    id
+    name
+    price
+    discount
+    category {
+      id
+      name
+      logo
+      products(count: 5, cId: "53535") {
+        id
+        name
+        price
+      }
+    }
+    brand {
+      id
+      name
+      logo
+    }
+  }
+  updateProduct(
+    id: "22443"
+    name: "iphone17"
+    price: 1234
+    cId: "122445"
+    bId: "2343"
+    sellerId: "3435"
+    discount: 50
+  ) {
+    id
+    name
+    price
+    discount
+  }
+  deleteProduct(id: "3435") {
+    deleted
+  }
+}
+
